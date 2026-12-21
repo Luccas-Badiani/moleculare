@@ -1,0 +1,189 @@
+/* ==========================================================================
+   MOLECULARE — página inicial
+   Sumário: 1 Variáveis · 2 Base · 3 Palco · 4 Televisão · 5 Tela
+            6 Interface · 7 Botões · 8 Efeitos CRT · 9 Acessibilidade
+   ========================================================================== */
+
+/* 1. VARIÁVEIS ------------------------------------------------------------ */
+:root {
+  /* Identidade visual */
+  --navy:          #0B1424;  /* fundo da página */
+  --display:       #07152D;  /* fundo do display */
+  --button:        #122D52;  /* botões */
+  --cyan:          #28C8E0;
+  --cyan-light:    #42D9E8;
+  --frame-blue:    #26344D;
+  --deep-blue:     #17243A;
+  --gray-blue:     #52617A;
+  --white:         #FFFFFF;
+
+  /* Proporção do PNG (largura / altura). O JS substitui pelo valor real
+     lido de television.png; este é só o valor inicial. */
+  --tv-ratio: 1.7778;
+
+  /* Abertura transparente, em % da imagem. O JS tenta medir automaticamente;
+     se não conseguir, estes valores são usados. AJUSTE AQUI se necessário. */
+  --hole-left:   10.625%;
+  --hole-right:  28.125%;
+  --hole-top:    25.556%;
+  --hole-bottom: 21.111%;
+  --hole-radius: 4.4%;     /* arredondamento dos cantos da abertura */
+
+  /* Fração da janela que a TV pode ocupar (margem de respiro) */
+  --tv-fill: 0.94;
+}
+
+/* 2. BASE ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: "Courier New", ui-monospace, monospace; /* sem fontes externas */
+  overflow: hidden;           /* a TV sempre cabe na janela */
+}
+
+/* 3. PALCO: centraliza a TV na horizontal e na vertical ------------------- */
+.tv-stage {
+  min-height: 100vh;
+  min-height: 100dvh;         /* dvh: altura real em celulares */
+  display: grid;
+  place-items: center;
+}
+
+/* 4. TELEVISÃO -------------------------------------------------------------
+   A largura é a MENOR entre:
+     - a largura disponível (vw)
+     - a largura que faz a altura caber (vh * proporção)
+   Assim a TV nunca estoura a janela e mantém a proporção original. */
+.tv {
+  position: relative;
+  width: min(
+    calc(100vw * var(--tv-fill)),
+    calc(100vh * var(--tv-fill) * var(--tv-ratio))
+  );
+  width: min(
+    calc(100vw * var(--tv-fill)),
+    calc(100dvh * var(--tv-fill) * var(--tv-ratio))
+  );
+  aspect-ratio: var(--tv-ratio);
+}
+
+.tv__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;                 /* NA FRENTE do conteúdo */
+  pointer-events: none;       /* cliques atravessam até os botões */
+  image-rendering: pixelated; /* mantém os pixels nítidos */
+  user-select: none;
+}
+
+/* 5. TELA: posicionada exatamente sobre a abertura transparente ----------- */
+.tv__screen {
+  position: absolute;
+  top:    var(--hole-top);
+  right:  var(--hole-right);
+  bottom: var(--hole-bottom);
+  left:   var(--hole-left);
+  z-index: 1;                 /* ATRÁS da moldura */
+  overflow: hidden;
+  border-radius: var(--hole-radius) / calc(var(--hole-radius) * 1.7);
+  background: var(--display);
+  /* Container query: unidades cqw/cqh/cqmin passam a ser relativas ao
+     tamanho DA TELA, então tudo dentro escala junto com a TV. */
+  container-type: size;
+}
+
+/* Camadas empilhadas dentro da tela */
+.scene, .screen-ui, .crt-fx { position: absolute; inset: 0; }
+.scene { z-index: 0; }        /* futuras animações */
+.screen-ui { z-index: 1; }
+.crt-fx { z-index: 2; pointer-events: none; }
+
+/* 6. INTERFACE (logo, subtítulo, botões) ---------------------------------- */
+.screen-ui {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqmin;
+  padding: 5cqmin 6cqmin;
+  text-align: center;
+}
+
+.screen-ui__title { margin: 0; display: flex; justify-content: center; }
+
+.screen-ui__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 78cqw;           /* nunca ultrapassa a tela */
+  max-height: 40cqh;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 2.5cqmin rgba(40, 200, 224, .45)); /* brilho ciano */
+}
+
+.screen-ui__subtitle {
+  margin: 0;
+  color: var(--cyan-light);
+  font-size: clamp(8px, 4.2cqmin, 28px);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  text-shadow: 0 0 1.2cqmin rgba(66, 217, 232, .6);
+}
+
+.lang-select {
+  display: flex;
+  flex-wrap: wrap;            /* empilha em telas muito estreitas */
+  justify-content: center;
+  gap: 4cqmin;
+}
+
+/* 7. BOTÕES RETRÔ ----------------------------------------------------------
+   Borda grossa + "sombra dura" inferior = efeito de botão de console. */
+.btn-retro {
+  font: inherit;
+  font-size: clamp(8px, 4.4cqmin, 26px);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--button);
+  border: .7cqmin solid var(--cyan);
+  border-radius: 0;           /* cantos retos = pixel art */
+  padding: 2.2cqmin 4.5cqmin;
+  cursor: pointer;
+  box-shadow: 0 1cqmin 0 var(--deep-blue), 0 0 2cqmin rgba(40, 200, 224, .25);
+  transition: transform .08s steps(2), background .12s, color .12s;
+}
+.btn-retro:hover,
+.btn-retro:focus-visible {
+  background: var(--cyan-light);
+  color: var(--display);
+  transform: translateY(-.5cqmin);
+}
+.btn-retro:active {
+  transform: translateY(.8cqmin);
+  box-shadow: 0 .2cqmin 0 var(--deep-blue);
+}
+.btn-retro[aria-pressed="true"] {
+  background: var(--cyan);
+  color: var(--display);
+}
+.btn-retro:focus-visible { outline: .6cqmin solid var(--white); outline-offset: .6cqmin; }
+
+/* 8. EFEITOS CRT (scanlines + vinheta) ------------------------------------ */
+.crt-fx {
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .45) 100%),
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px);
+}
+
+/* 9. ACESSIBILIDADE -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn-retro { transition: none; }
+}

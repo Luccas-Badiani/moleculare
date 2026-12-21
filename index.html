@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moleculare — Molecular Biology &amp; Beyond</title>
+  <meta name="description" content="Moleculare: site educacional de Biologia Molecular, Genômica, Proteômica e Bioinformática.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!--
+    .tv-stage  : ocupa a janela inteira e centraliza a televisão.
+    .tv        : caixa com a MESMA proporção do PNG. É a referência de posição
+                 (position: relative) para a tela e para a moldura.
+    .tv__screen: conteúdo HTML (fica ATRÁS da moldura, z-index menor).
+    .tv__frame : imagem da televisão (fica NA FRENTE, não bloqueia cliques).
+  -->
+  <main class="tv-stage">
+    <div class="tv" id="tv">
+
+      <!-- ===== TELA (conteúdo independente da imagem) ===== -->
+      <div class="tv__screen" id="tv-screen">
+
+        <!-- Camada de cenário: futuras animações (células, DNA, partículas...)
+             entram aqui, sem mexer no menu. -->
+        <div class="scene" id="scene" aria-hidden="true"></div>
+
+        <!-- Camada de interface: logo, subtítulo e botões de idioma. -->
+        <section class="screen-ui" id="screen-ui">
+          <h1 class="screen-ui__title">
+            <img class="screen-ui__logo" src="assets/images/moleculare_logo.png" alt="Moleculare">
+          </h1>
+
+          <div class="lang-select" role="group" aria-label="Language / Idioma">
+            <button class="btn-retro" type="button" data-lang="pt-BR" aria-pressed="false">
+              <span aria-hidden="true">🇧🇷</span> Português
+            </button>
+            <button class="btn-retro" type="button" data-lang="en" aria-pressed="false">
+              <span aria-hidden="true">🇺🇸</span> English
+            </button>
+          </div>
+        </section>
+
+        <!-- Camada de efeitos (scanlines/vinheta/boot). Não recebe cliques. -->
+        <div class="crt-fx" aria-hidden="true"></div>
+      </div>
+
+      <!-- ===== MOLDURA ===== -->
+      <img class="tv__frame" id="tv-frame" src="assets/images/television.png" alt="" aria-hidden="true">
+    </div>
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/tv-fit.js"></script>
+</body>
+</html>
