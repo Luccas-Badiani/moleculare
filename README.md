@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="img/moleculare_logo.png" alt="Moleculare logo"/>
+  <img src="assets/images/moleculare_logo.png" alt="Moleculare logo"/>
 </p>
 
 <h2 align="center"> Explore molecular biology. Learn through interaction. </h2>
