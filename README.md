@@ -6,8 +6,7 @@
 
 
 <p align="center">
-  <strong>Choose your language / Escolha seu idioma: </strong>
-
+  <strong>
   <a href="#português-br">
     <img
       src="https://flagcdn.com/w80/br.png"
@@ -15,7 +14,6 @@
       alt="Português Brasileiro"
     >
   </a>
-/
   <a href="#english">
     <img
       src="https://flagcdn.com/w80/gb.png"
@@ -30,7 +28,7 @@
 
 ## 🧬 Sobre o projeto
 
-O **Moleculare** é um projeto educacional voltado à divulgação e ao ensino de Biologia Molecular e áreas relacionadas às Ciências Biológicas.
+O **Moleculare** é um projeto educacional voltado à divulgação e ao ensino de Biologia Molecular e áreas relacionadas às Ciências Ômicas.
 
 A proposta é combinar conhecimento científico, programação e recursos visuais interativos para tornar conceitos biológicos mais acessíveis e proporcionar diferentes experiências de aprendizagem.
 
@@ -49,7 +47,7 @@ A plataforma contará com:
 | ![CSS](https://img.shields.io/badge/css-021D3C.svg?style=for-the-badge&logo=css&logoColor=FBF5DD) | Estilização e identidade visual |
 | ![JavaScript](https://img.shields.io/badge/javascript-413882.svg?style=for-the-badge&logo=javascript&logoColor=FBF5DD)     | Funcionalidades, animações e jogos |
 |![JSON](https://img.shields.io/badge/JSON-DC82A6?style=for-the-badge&logoColor=FBF5DD) | Organização do conteúdo e traduções |
-| ![Git](https://img.shields.io/badge/Git-F6C76A?style=for-the-badge&logo=git&logoColor=FBF5DD) | Versionamento |
+| ![Git](https://img.shields.io/badge/Git-F6C76A?style=for-the-badge&logo=git&logoColor=FBF5DD) ![GitHub](https://img.shields.io/badge/github-FDB976.svg?style=for-the-badge&logo=github&logoColor=FBF5DD) | Versionamento |
 
 <hr>
 
@@ -57,7 +55,7 @@ A plataforma contará com:
 
 ## 🧬 About the project
 
-**Moleculare** is an educational project focused on molecular biology and related fields of biological sciences.
+**Moleculare** is an educational project focused on molecular biology and related fields of omics sciences.
 
 Its purpose is to combine scientific knowledge, programming, and interactive visual resources to make biological concepts more accessible and provide different learning experiences.
 
@@ -76,7 +74,7 @@ The platform will feature:
 | ![CSS](https://img.shields.io/badge/css-021D3C.svg?style=for-the-badge&logo=css&logoColor=FBF5DD) | Styling and visual identity           |
 | ![JavaScript](https://img.shields.io/badge/javascript-413882.svg?style=for-the-badge&logo=javascript&logoColor=FBF5DD)     | Features, animations, and games       |
 |![JSON](https://img.shields.io/badge/JSON-DC82A6?style=for-the-badge&logoColor=FBF5DD) | Content and translation management    |
-| ![Git](https://img.shields.io/badge/Git-F6C76A?style=for-the-badge&logo=git&logoColor=FBF5DD) | Version control and collaboration     |
+| ![Git](https://img.shields.io/badge/Git-F6C76A?style=for-the-badge&logo=git&logoColor=FBF5DD) ![GitHub](https://img.shields.io/badge/github-FDB976.svg?style=for-the-badge&logo=github&logoColor=FBF5DD)| Version control and collaboration     |
 
 <hr>
 
